@@ -14,4 +14,8 @@ public class Favorito {
     private int iduser;
     private int idanime;
 
+    public Favorito(int iduser, int idanime) {
+        this.iduser = iduser;
+        this.idanime = idanime;
+    }
 }

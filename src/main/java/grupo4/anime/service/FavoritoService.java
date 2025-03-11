@@ -1,7 +1,6 @@
 package grupo4.anime.service;
 
-import com.example.favoritos.model.Favorito;
-import com.example.favoritos.repository.FavoritoRepository;
+import grupo4.anime.model.Favorito;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -10,10 +9,6 @@ import java.util.Optional;
 
 @Service
 public class FavoritoService {
-
-    @Autowired
-    private FavoritoRepository favoritoRepository;
-
     public List<Favorito> obtenerTodos() {
         return favoritoRepository.findAll();
     }
