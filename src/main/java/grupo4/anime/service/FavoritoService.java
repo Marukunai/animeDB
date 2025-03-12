@@ -9,6 +9,9 @@ import java.util.Optional;
 
 @Service
 public class FavoritoService {
+    @Autowired
+	private FavoritoRepository favoritoRepository;
+    
     public List<Favorito> obtenerTodos() {
         return favoritoRepository.findAll();
     }
