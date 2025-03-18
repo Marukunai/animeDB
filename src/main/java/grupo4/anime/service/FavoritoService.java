@@ -16,18 +16,18 @@ public class FavoritoService {
         return favoritoRepository.findAll();
     }
 
-    public Optional<Favorito> obtenerPorId(int iduser) {
+    public Optional<Favorito> obtenerPor
+}
+
+public Favorito actualizar(Long id, Favorito nuevoFavorito) {
+    return favoritoRepository.findById(id)
+            .map(favorito -> {
+                favorito.setNombre(nuevoFavorito.getNombre());Id(int iduser) {
         return favoritoRepository.findById(id);
     }
 
     public Favorito guardar(Favorito favorito) {
         return favoritoRepository.save(favorito);
-    }
-
-    public Favorito actualizar(Long id, Favorito nuevoFavorito) {
-        return favoritoRepository.findById(id)
-                .map(favorito -> {
-                    favorito.setNombre(nuevoFavorito.getNombre());
                     favorito.setDescripcion(nuevoFavorito.getDescripcion());
                     favorito.setUrl(nuevoFavorito.getUrl());
                     return favoritoRepository.save(favorito);
