@@ -32,33 +32,29 @@ public class AnimeRepository {
     );
 
     public List<Anime> obtenerAnimes() {
-        String sql = "SELECT * FROM animes";
-        return jdbcTemplate.query(sql, animeRowMapper);
+        return jdbcTemplate.query("CALL ObtenerAnimes()", animeRowMapper);
     }
 
     public Optional<Anime> findById(int id) {
-        String sql = "SELECT * FROM animes WHERE id = ?";
-        List<Anime> animes = jdbcTemplate.query(sql, animeRowMapper, id);
+        List<Anime> animes = jdbcTemplate.query("CALL ObtenerAnimePorId(?)", animeRowMapper, id);
         return animes.stream().findFirst();
     }
 
     public int insertarAnimes(Anime anime) {
-        String sql = "INSERT INTO animes (name, description, type, year, image, originalname, rating, demography, genre, image2, image3, active) " +
-                     "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
-        return jdbcTemplate.update(sql, anime.getName(), anime.getDescription(), anime.getType(), anime.getYear(),
-                                    anime.getImage(), anime.getOriginalName(), anime.getRating(), anime.getDemography(),
-                                    anime.getGenre(), anime.getImage2(), anime.getImage3(), anime.isActive());
+        return jdbcTemplate.update("CALL InsertarAnime(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                anime.getName(), anime.getDescription(), anime.getType(), anime.getYear(),
+                anime.getImage(), anime.getOriginalName(), anime.getRating(), anime.getDemography(),
+                anime.getGenre(), anime.getImage2(), anime.getImage3(), anime.isActive());
     }
 
     public int actualizarAnimes(int id, Anime anime) {
-        String sql = "UPDATE animes SET name = ?, description = ?, type = ?, year = ?, image = ?, originalname = ?, rating = ?, demography = ?, genre = ?, image2 = ?, image3 = ?, active = ? WHERE id = ?";
-        return jdbcTemplate.update(sql, anime.getName(), anime.getDescription(), anime.getType(), anime.getYear(),
-                                    anime.getImage(), anime.getOriginalName(), anime.getRating(), anime.getDemography(),
-                                    anime.getGenre(), anime.getImage2(), anime.getImage3(), anime.isActive(), id);
+        return jdbcTemplate.update("CALL ActualizarAnime(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                id, anime.getName(), anime.getDescription(), anime.getType(), anime.getYear(),
+                anime.getImage(), anime.getOriginalName(), anime.getRating(), anime.getDemography(),
+                anime.getGenre(), anime.getImage2(), anime.getImage3(), anime.isActive());
     }
 
     public int eliminarAnimes(int id) {
-        String sql = "DELETE FROM animes WHERE id = ?";
-        return jdbcTemplate.update(sql, id);
+        return jdbcTemplate.update("CALL EliminarAnime(?)", id);
     }
 }

@@ -45,3 +45,100 @@ CREATE TABLE videos (
     image VARCHAR(255),
     FOREIGN KEY (idanime) REFERENCES animes(id) ON DELETE CASCADE
 );
+
+-- ObtenerAnimes
+
+DELIMITER //
+
+CREATE PROCEDURE ObtenerAnimes()
+BEGIN
+    SELECT * FROM animes;
+END //
+
+DELIMITER ;
+
+-- ObtenerAnimesPorId
+
+DELIMITER //
+
+CREATE PROCEDURE ObtenerAnimePorId(IN p_id INT)
+BEGIN
+    SELECT * FROM animes WHERE id = p_id;
+END //
+
+DELIMITER ;
+
+-- InsertarAnimes
+
+DELIMITER //
+
+CREATE PROCEDURE InsertarAnime(
+    IN p_name VARCHAR(255),
+    IN p_description TEXT,
+    IN p_type VARCHAR(50),
+    IN p_year INT,
+    IN p_image VARCHAR(255),
+    IN p_originalname VARCHAR(255),
+    IN p_rating VARCHAR(50),
+    IN p_demography VARCHAR(50),
+    IN p_genre VARCHAR(255),
+    IN p_image2 VARCHAR(255),
+    IN p_image3 VARCHAR(255),
+    IN p_active BOOLEAN
+)
+BEGIN
+    INSERT INTO animes (name, description, type, year, image, originalname, rating, demography, genre, image2, image3, active)
+    VALUES (p_name, p_description, p_type, p_year, p_image, p_originalname, p_rating, p_demography, p_genre, p_image2, p_image3, p_active);
+END //
+
+DELIMITER ;
+
+-- ActualizarAnimes
+
+DELIMITER //
+
+CREATE PROCEDURE ActualizarAnime(
+    IN p_id INT,
+    IN p_name VARCHAR(255),
+    IN p_description TEXT,
+    IN p_type VARCHAR(50),
+    IN p_year INT,
+    IN p_image VARCHAR(255),
+    IN p_originalname VARCHAR(255),
+    IN p_rating VARCHAR(50),
+    IN p_demography VARCHAR(50),
+    IN p_genre VARCHAR(255),
+    IN p_image2 VARCHAR(255),
+    IN p_image3 VARCHAR(255),
+    IN p_active BOOLEAN
+)
+BEGIN
+    UPDATE animes
+    SET name = p_name,
+        description = p_description,
+        type = p_type,
+        year = p_year,
+        image = p_image,
+        originalname = p_originalname,
+        rating = p_rating,
+        demography = p_demography,
+        genre = p_genre,
+        image2 = p_image2,
+        image3 = p_image3,
+        active = p_active
+    WHERE id = p_id;
+END //
+
+DELIMITER ;
+
+-- EliminarAnimes
+
+DELIMITER //
+
+CREATE PROCEDURE EliminarAnime(IN p_id INT)
+BEGIN
+    DELETE FROM animes WHERE id = p_id;
+END //
+
+DELIMITER ;
+
