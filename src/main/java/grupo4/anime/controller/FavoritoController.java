@@ -35,11 +35,11 @@ public class FavoritoController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Favorito> actualizar(@PathVariable Long id, @RequestBody Favorito nuevoFavorito) {
+    public ResponseEntity<Favorito> actualizar(@PathVariable int iduser, @RequestBody Favorito nuevoFavorito) {
         Optional<Favorito> favoritoExistente = favoritoService.obtenerPorId(iduser);
         if (favoritoExistente.isPresent()) {
             nuevoFavorito.setId(iduser); // Asegurarse de que el ID se mantenga
-            Favorito actualizado = favoritoService.actualizar(id, nuevoFavorito);
+            Favorito actualizado = favoritoService.actualizar(iduser, nuevoFavorito);
             return ResponseEntity.ok(actualizado);
         } else {
             return ResponseEntity.notFound().build();
