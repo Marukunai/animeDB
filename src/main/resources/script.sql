@@ -46,6 +46,8 @@ CREATE TABLE videos (
     FOREIGN KEY (idanime) REFERENCES animes(id) ON DELETE CASCADE
 );
 
+
+--- Anime ---
 -- ObtenerAnimes
 
 DELIMITER //
@@ -142,3 +144,82 @@ END //
 
 DELIMITER ;
 
+--- Usuarios ---
+-- ObtenerUsuarios
+
+DELIMITER //
+
+CREATE PROCEDURE ObtenerUsuarios()
+BEGIN
+    SELECT * FROM users;
+END //
+
+DELIMITER ;
+
+-- ObtenerUsuarioPorId
+
+DELIMITER //
+
+CREATE PROCEDURE ObtenerUsuarioPorId(IN p_id INT)
+BEGIN
+    SELECT * FROM users WHERE id = p_id;
+END //
+
+DELIMITER ;
+
+-- GuardarUsuario
+
+DELIMITER //
+
+CREATE PROCEDURE GuardarUsuario(
+    IN p_id INT,
+    IN p_name VARCHAR(255),
+    IN p_email VARCHAR(255),
+    IN p_password VARCHAR(255),
+    IN p_phone VARCHAR(50)
+)
+BEGIN
+    IF p_id IS NULL THEN
+        INSERT INTO users (name, email, password, phone) 
+        VALUES (p_name, p_email, p_password, p_phone);
+    ELSE
+        UPDATE users 
+        SET name = p_name, email = p_email, password = p_password, phone = p_phone 
+        WHERE id = p_id;
+    END IF;
+END //
+
+DELIMITER ;
+
+-- EliminarUsuario
+
+DELIMITER //
+
+CREATE PROCEDURE EliminarUsuario(IN p_id INT)
+BEGIN
+    DELETE FROM users WHERE id = p_id;
+END //
+
+DELIMITER ;
+
+-- ObtenerUsuarioPorEmailYPassword
+
+DELIMITER //
+
+CREATE PROCEDURE ObtenerUsuarioPorEmailYPassword(IN p_email VARCHAR(255), IN p_password VARCHAR(255))
+BEGIN
+    SELECT * FROM users WHERE email = p_email AND password = p_password;
+END //
+
+DELIMITER ;
+
+-- BuscarUsuariosPorPatron
+
+DELIMITER //
+
+CREATE PROCEDURE BuscarUsuariosPorPatron(IN p_text VARCHAR(255))
+BEGIN
+    SELECT * FROM users WHERE name LIKE CONCAT('%', p_text, '%') OR email LIKE CONCAT('%', p_text, '%');
+END //
+
+DELIMITER ;

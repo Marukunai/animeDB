@@ -1,7 +1,8 @@
 package grupo4.anime.service;
 
 import grupo4.anime.model.Usuario;
-import grupo4.anime.dao.UsuarioRepository;
+import grupo4.anime.repository.UsuarioRepository;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
