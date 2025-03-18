@@ -30,7 +30,7 @@ public class FavoritoService {
 
     // Actualizar un favorito existente
     public Favorito actualizar(int iduser, Favorito nuevoFavorito) {
-        return favoritoRepository.findById(iduser)
+        return favoritoRepository.findById(iduser, nuevoFavorito)
                 .map(favorito -> {
                     favorito.setNombre(nuevoFavorito.getNombre());
                     favorito.setDescripcion(nuevoFavorito.getDescripcion());
