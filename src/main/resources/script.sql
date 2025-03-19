@@ -223,3 +223,31 @@ BEGIN
 END //
 
 DELIMITER ;
+
+--- Favoritos ---
+-- GetUserFavorites
+
+DELIMITER //
+CREATE PROCEDURE GetUserFavorites(IN userId INT)
+BEGIN
+    SELECT * FROM favorites WHERE user_id = userId;
+END //
+DELIMITER ;
+
+-- AddFavorite
+
+DELIMITER //
+CREATE PROCEDURE AddFavorite(IN userId INT, IN animeId INT)
+BEGIN
+    INSERT INTO favorites (user_id, anime_id) VALUES (userId, animeId);
+END //
+DELIMITER ;
+
+-- RemoveFavorite
+
+DELIMITER //
+CREATE PROCEDURE RemoveFavorite(IN userId INT, IN animeId INT)
+BEGIN
+    DELETE FROM favorites WHERE user_id = userId AND anime_id = animeId;
+END //
+DELIMITER ;

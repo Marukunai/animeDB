@@ -3,18 +3,11 @@ package grupo4.anime.controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+@RestController
+public class HelloWorldController {
 
-    @RestController
-    public class HelloWorldController {
-
-        @GetMapping("/helloWorld")
-        public String Welcome(){
-            return "Hello World!";
-        }
+    @GetMapping("/helloWorld")
+    public String Welcome(){
+        return "Hello World!";
     }
-
-
-
-
-
-
+}

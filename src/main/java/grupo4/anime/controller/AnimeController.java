@@ -1,5 +1,6 @@
 package grupo4.anime.controller;
 
+import grupo4.anime.dto.AnimeDTO;
 import grupo4.anime.model.Anime;
 import grupo4.anime.service.AnimeService;
 import org.springframework.http.HttpStatus;
@@ -19,43 +20,37 @@ public class AnimeController {
     }
 
     @GetMapping
-    public ResponseEntity<List<Anime>> getAllAnimes() {
+    public ResponseEntity<List<AnimeDTO>> getAllAnimes() {
         return ResponseEntity.ok(animeService.getAllAnimes());
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Anime> getAnimeById(@PathVariable int id) {
-        Optional<Anime> anime = animeService.getAnimeById(id);
+    public ResponseEntity<AnimeDTO> getAnimeById(@PathVariable int id) {
+        Optional<AnimeDTO> anime = animeService.getAnimeById(id);
         return anime.map(ResponseEntity::ok).orElse(ResponseEntity.notFound().build());
     }
 
     @PostMapping
     public ResponseEntity<String> createAnime(@RequestBody Anime anime) {
         int rowsAffected = animeService.createAnime(anime);
-        if (rowsAffected > 0) {
-            return ResponseEntity.status(HttpStatus.CREATED).body("Anime creado correctamente.");
-        } else {
-            return ResponseEntity.badRequest().body("Error al crear el anime.");
-        }
+        return rowsAffected > 0
+                ? ResponseEntity.status(HttpStatus.CREATED).body("Anime creado correctamente.")
+                : ResponseEntity.badRequest().body("Error al crear el anime.");
     }
 
     @PutMapping("/{id}")
     public ResponseEntity<String> updateAnime(@PathVariable int id, @RequestBody Anime anime) {
         int rowsAffected = animeService.updateAnime(id, anime);
-        if (rowsAffected > 0) {
-            return ResponseEntity.ok("Anime actualizado correctamente.");
-        } else {
-            return ResponseEntity.notFound().build();
-        }
+        return rowsAffected > 0
+                ? ResponseEntity.ok("Anime actualizado correctamente.")
+                : ResponseEntity.notFound().build();
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<String> deleteAnime(@PathVariable int id) {
         int rowsAffected = animeService.deleteAnime(id);
-        if (rowsAffected > 0) {
-            return ResponseEntity.ok("Anime eliminado correctamente.");
-        } else {
-            return ResponseEntity.notFound().build();
-        }
+        return rowsAffected > 0
+                ? ResponseEntity.ok("Anime eliminado correctamente.")
+                : ResponseEntity.notFound().build();
     }
 }
