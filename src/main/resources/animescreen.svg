@@ -21,7 +21,7 @@
 
   <!-- Sinopsis -->
   <rect x="20" y="380" width="320" height="150" rx="5" fill="#444444"/>
-  <text x="25" y="400" fill="cyan" font-size="16" font-family="Arial">PG: </text>
+  <text x="25" y="400" fill="cyan" font-size="16" font-family="Arial">Sinopsis: </text>
 
   <!-- Lista de capítulos -->
   <rect x="20" y="550" width="320" height="40" rx="5" fill="#FFFFFF"/>
