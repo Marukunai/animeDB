@@ -1,0 +1,26 @@
+<svg width="360" height="640" viewBox="0 0 360 640" xmlns="http://www.w3.org/2000/svg">
+  <!-- Fondo oscuro -->
+  <rect width="360" height="640" fill="#121212" />
+  
+  <!-- Título -->
+  <text x="50%" y="80" text-anchor="middle" font-size="24" fill="#ffffff" font-family="Arial">Anime App</text>
+  
+  <!-- Campo Usuario -->
+  <rect x="40" y="160" width="280" height="40" rx="10" fill="#333333" />
+  <text x="50" y="185" font-size="14" fill="#bbbbbb" font-family="Arial">Usuario</text>
+  
+  <!-- Campo Contraseña -->
+  <rect x="40" y="220" width="280" height="40" rx="10" fill="#333333" />
+  <text x="50" y="245" font-size="14" fill="#bbbbbb" font-family="Arial">Contraseña</text>
+  
+  <!-- Botón Iniciar Sesión -->
+  <rect x="90" y="300" width="180" height="45" rx="10" fill="#ff4081" />
+  <text x="180" y="330" text-anchor="middle" font-size="16" fill="#ffffff" font-family="Arial">Iniciar Sesión</text>
+  
+  <!-- Texto Olvidaste tu contraseña -->
+  <text x="50%" y="370" text-anchor="middle" font-size="12" fill="#ff4081" font-family="Arial">¿Olvidaste tu contraseña?</text>
+  
+  <!-- Toggle Dark/Light Mode -->
+  <rect x="280" y="20" width="50" height="30" rx="15" fill="#FFFFFF"/>
+  <circle cx="295" cy="35" r="10" fill="#121212"/>
+</svg>

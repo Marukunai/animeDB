@@ -1,0 +1,21 @@
+<svg width="844" height="390" viewBox="0 0 844 390" xmlns="http://www.w3.org/2000/svg" fill="none">
+  <!-- Background -->
+  <rect width="844" height="390" fill="#000"/>
+
+  <!-- Video player area -->
+  <rect x="0" y="0" width="844" height="390" fill="#111"/>
+
+  <!-- Play button -->
+  <circle cx="422" cy="195" r="50" fill="rgba(255, 255, 255, 0.5)"/>
+  <polygon points="400,175 450,195 400,215" fill="#fff"/>
+
+  <!-- Progress bar -->
+  <rect x="50" y="360" width="744" height="5" fill="#555"/>
+  <rect x="50" y="360" width="200" height="5" fill="#e50914"/>
+  <circle cx="250" cy="362.5" r="7" fill="#e50914"/>
+
+  <!-- Controls -->
+  <rect x="50" y="370" width="30" height="10" fill="#fff"/> <!-- Play/Pause -->
+  <text x="100" y="380" fill="white" font-size="16">00:25 / 24:00</text>
+  <rect x="750" y="370" width="30" height="10" fill="#fff"/> <!-- Fullscreen button -->
+</svg>

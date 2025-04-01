@@ -1,0 +1,37 @@
+<svg width="360" height="640" viewBox="0 0 360 640" xmlns="http://www.w3.org/2000/svg">
+  <rect width="360" height="640" fill="#121212"/>
+  
+  <!-- Video Frame -->
+  <rect x="20" y="80" width="320" height="180" rx="10" fill="#000" stroke="#fff" stroke-width="2"/>
+  
+  <!-- Play Button -->
+  <circle cx="180" cy="170" r="30" fill="#fff" opacity="0.8"/>
+  <polygon points="172,155 200,170 172,185" fill="#121212"/>
+  
+  <!-- Progress Bar -->
+  <rect x="40" y="280" width="280" height="5" rx="2.5" fill="#444"/>
+  <rect x="40" y="280" width="140" height="5" rx="2.5" fill="#1DB954"/>
+  <circle cx="180" cy="282.5" r="7" fill="#1DB954"/>
+  
+  <!-- Controls -->
+  <circle cx="100" cy="320" r="20" fill="#fff" opacity="0.8"/>
+  <polygon points="95,310 115,320 95,330" fill="#121212"/>
+  
+  <circle cx="260" cy="320" r="20" fill="#fff" opacity="0.8"/>
+  <polygon points="265,310 245,320 265,330" fill="#121212"/>
+  
+  <!-- Fullscreen Button -->
+  <rect x="310" y="320" width="30" height="30" fill="#fff" opacity="0.8"/>
+  <line x1="315" y1="325" x2="335" y2="345" stroke="#121212" stroke-width="2"/>
+  <line x1="335" y1="325" x2="315" y2="345" stroke="#121212" stroke-width="2"/>
+  
+  <!-- Horizontal Layout -->
+  <rect x="400" y="160" width="640" height="360" rx="10" fill="#000" stroke="#fff" stroke-width="2"/>
+  
+  <circle cx="720" cy="340" r="40" fill="#fff" opacity="0.8"/>
+  <polygon points="705,320 750,340 705,360" fill="#121212"/>
+  
+  <rect x="420" y="530" width="600" height="5" rx="2.5" fill="#444"/>
+  <rect x="420" y="530" width="300" height="5" rx="2.5" fill="#1DB954"/>
+  <circle cx="720" cy="532.5" r="7" fill="#1DB954"/>
+</svg>

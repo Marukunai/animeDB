@@ -1,0 +1,31 @@
+<svg width="360" height="640" viewBox="0 0 360 640" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="360" height="640" fill="#121212"/>
+  
+  <!-- Header -->
+  <text x="50%" y="50" text-anchor="middle" fill="#FFFFFF" font-size="24" font-family="Arial" font-weight="bold">Perfil</text>
+  
+  <!-- Profile Picture -->
+  <circle cx="180" cy="140" r="50" fill="#1E1E1E" stroke="#FFFFFF" stroke-width="2"/>
+  
+  <!-- Username -->
+  <text x="50%" y="210" text-anchor="middle" fill="#FFFFFF" font-size="18" font-family="Arial">@usuario123</text>
+  
+  <!-- Email -->
+  <text x="50%" y="240" text-anchor="middle" fill="#AAAAAA" font-size="14" font-family="Arial">usuario@email.com</text>
+  
+  <!-- Edit Profile Button -->
+  <rect x="100" y="270" width="160" height="40" rx="20" fill="#1E88E5"/>
+  <text x="180" y="295" text-anchor="middle" fill="#FFFFFF" font-size="16" font-family="Arial">Editar Perfil</text>
+  
+  <!-- Favorites Option -->
+  <rect x="40" y="340" width="280" height="50" rx="10" fill="#1E1E1E"/>
+  <text x="70" y="370" fill="#FFFFFF" font-size="16" font-family="Arial">❤️ Mis Favoritos</text>
+  
+  <!-- Logout Option -->
+  <rect x="40" y="410" width="280" height="50" rx="10" fill="#D32F2F"/>
+  <text x="70" y="440" fill="#FFFFFF" font-size="16" font-family="Arial">🚪 Cerrar Sesión</text>
+  
+  <!-- Toggle Dark/Light Mode -->
+  <rect x="280" y="20" width="50" height="30" rx="15" fill="#FFFFFF"/>
+  <circle cx="295" cy="35" r="10" fill="#121212"/>
+</svg>
