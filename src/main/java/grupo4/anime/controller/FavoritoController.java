@@ -28,7 +28,7 @@ public class FavoritoController {
         return ResponseEntity.status(HttpStatus.CREATED).body("Favorito agregado correctamente.");
     }
 
-    @DeleteMapping("/remove")
+    @DeleteMapping("/remove/{userId}/{animeId}")
     public ResponseEntity<String> removeFavorite(@RequestParam int userId, @RequestParam int animeId) {
         favoritoService.removeFavorite(userId, animeId);
         return ResponseEntity.ok("Favorito eliminado correctamente.");
