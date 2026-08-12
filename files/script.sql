@@ -1,5 +1,3 @@
-CREATE DATABASE anime;
-USE anime;
 
 CREATE TABLE animes (
   `id` int NOT NULL AUTO_INCREMENT,
@@ -68,6 +66,7 @@ INSERT INTO users (`id`, `name`, `email`, `password`, `phone`) VALUES
 (1, 'admin', 'admin@email.com', '1234', '11111111');
 
 CREATE TABLE videos (
+  `id` int NOT NULL AUTO_INCREMENT PRIMARY KEY FIRST;
   `idanime` int NOT NULL,
   `episode` int NOT NULL,
   `url` varchar(200) NOT NULL,

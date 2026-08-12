@@ -1,4 +1,4 @@
---- Anime ---
+-- Anime ---
 -- ObtenerAnimes
 
 DELIMITER //
@@ -95,7 +95,7 @@ END //
 
 DELIMITER ;
 
---- Usuarios ---
+-- Usuarios ---
 -- ObtenerUsuarios
 
 DELIMITER //
@@ -131,11 +131,11 @@ CREATE PROCEDURE GuardarUsuario(
 )
 BEGIN
     IF p_id IS NULL THEN
-        INSERT INTO users (name, email, password, phone) 
+        INSERT INTO users (name, email, password, phone)
         VALUES (p_name, p_email, p_password, p_phone);
     ELSE
-        UPDATE users 
-        SET name = p_name, email = p_email, password = p_password, phone = p_phone 
+        UPDATE users
+        SET name = p_name, email = p_email, password = p_password, phone = p_phone
         WHERE id = p_id;
     END IF;
 END //
@@ -175,7 +175,7 @@ END //
 
 DELIMITER ;
 
---- Favoritos ---
+-- Favoritos ---
 -- GetUserFavorites
 
 DELIMITER //
