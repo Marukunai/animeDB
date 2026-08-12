@@ -8,6 +8,11 @@ public class VideoDTO {
     private String image;
 
     public VideoDTO(Long id, int idAnime, String episode, String url, String image) {
+        this.id = id;
+        this.idAnime = idAnime;
+        this.episode = episode;
+        this.url = url;
+        this.image = image;
     }
 
     // Getters y Setters
