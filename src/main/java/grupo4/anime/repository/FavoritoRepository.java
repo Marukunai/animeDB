@@ -7,6 +7,7 @@ import org.springframework.stereotype.Repository;
 
 import java.util.List;
 
+/** Acceso a datos de favoritos vía JdbcTemplate, siempre con stored procedures. */
 @Repository
 public class FavoritoRepository {
     private final JdbcTemplate jdbcTemplate;
@@ -21,14 +22,17 @@ public class FavoritoRepository {
             rs.getInt("anime_id")
     );
 
+    /** CALL GetUserFavorites(userId) */
     public List<Favorito> getUserFavorites(int userId) {
         return jdbcTemplate.query("CALL GetUserFavorites(?)", favoritoRowMapper, userId);
     }
 
+    /** CALL AddFavorite(userId, animeId) */
     public void addFavorite(int userId, int animeId) {
         jdbcTemplate.update("CALL AddFavorite(?, ?)", userId, animeId);
     }
 
+    /** CALL RemoveFavorite(userId, animeId) */
     public void removeFavorite(int userId, int animeId) {
         jdbcTemplate.update("CALL RemoveFavorite(?, ?)", userId, animeId);
     }

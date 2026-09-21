@@ -9,6 +9,11 @@ import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
+/**
+ * Lógica de negocio de usuarios: CRUD, login y búsqueda. El acceso a datos
+ * vive en {@link UsuarioRepository} (stored procedures); aquí solo se
+ * orquesta y se mapea a {@link UsuarioDTO} para no exponer el password.
+ */
 @Service
 public class UsuarioService {
     private final UsuarioRepository usuarioRepository;
@@ -37,6 +42,7 @@ public class UsuarioService {
         usuarioRepository.deleteById(id);
     }
 
+    /** Comparación de email+password en texto plano contra la BD (sin hash). */
     public Optional<UsuarioDTO> login(String email, String password) {
         return usuarioRepository.findByEmailAndPassword(email, password).map(usuarioDAO::toDTO);
     }

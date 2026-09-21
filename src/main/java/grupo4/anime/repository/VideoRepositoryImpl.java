@@ -8,6 +8,10 @@ import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 import org.springframework.stereotype.Repository;
 
+/**
+ * Implementación de {@link VideoRepositoryCustom} con SQL directo (sin
+ * stored procedures) usando NamedParameterJdbcTemplate.
+ */
 @Repository
 public class VideoRepositoryImpl implements VideoRepositoryCustom {
 

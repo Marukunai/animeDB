@@ -1,0 +1,10 @@
+# Copia este archivo a application.properties (en la misma carpeta) y
+# rellena los valores reales de tu entorno. application.properties está
+# en .gitignore para no volver a commitear credenciales.
+spring.datasource.url=jdbc:mysql://localhost:3306/anime
+spring.datasource.username=TU_USUARIO_MYSQL
+spring.datasource.password=TU_PASSWORD_MYSQL
+spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
+spring.jpa.database-platform=org.hibernate.dialect.MySQL8Dialect
+spring.sql.init.mode=always
+spring.sql.init.encoding=UTF-8

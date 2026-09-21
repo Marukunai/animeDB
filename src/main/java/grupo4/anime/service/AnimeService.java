@@ -9,6 +9,11 @@ import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
+/**
+ * Lógica de negocio del catálogo de animes: delega el acceso a datos en
+ * {@link AnimeRepository} (stored procedures) y convierte a DTO con
+ * {@link AnimeDAO} antes de devolver nada al controller.
+ */
 @Service
 public class AnimeService {
     private final AnimeRepository animeRepository;

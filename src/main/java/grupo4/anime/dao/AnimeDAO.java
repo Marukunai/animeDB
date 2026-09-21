@@ -4,6 +4,7 @@ import grupo4.anime.dto.AnimeDTO;
 import grupo4.anime.model.Anime;
 import org.springframework.stereotype.Component;
 
+/** Convierte la entidad {@link grupo4.anime.model.Anime} a {@link grupo4.anime.dto.AnimeDTO}. */
 @Component
 public class AnimeDAO {
     public AnimeDTO toDTO(Anime anime) {

@@ -9,6 +9,10 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.stream.Collectors;
 
+/**
+ * Lógica de negocio de episodios/vídeos. A diferencia de Anime/Usuario/Favorito,
+ * {@link VideoRepository} usa Spring Data JPA en vez de stored procedures.
+ */
 @Service
 public class VideoService {
 

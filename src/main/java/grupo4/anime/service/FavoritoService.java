@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.stream.Collectors;
 
+/** Lógica de negocio de la relación usuario-anime favorito. */
 @Service
 public class FavoritoService {
     private final FavoritoRepository favoritoRepository;

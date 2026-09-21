@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+/** Expone los episodios/vídeos asociados a un anime. */
 @RestController
 @RequestMapping("/videos")
 @CrossOrigin(origins = "*")
@@ -15,6 +16,7 @@ public class VideoController {
     @Autowired
     private VideoService videoService;
 
+    /** Lista los episodios de un anime concreto. */
     @GetMapping("/anime/{idAnime}")
     public List<VideoDTO> obtenerVideosPorAnime(@PathVariable int idAnime) {
         return videoService.getVideosPorAnime(idAnime);

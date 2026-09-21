@@ -4,6 +4,7 @@ import grupo4.anime.dto.UsuarioDTO;
 import grupo4.anime.model.Usuario;
 import org.springframework.stereotype.Component;
 
+/** Convierte la entidad {@link grupo4.anime.model.Usuario} a {@link grupo4.anime.dto.UsuarioDTO} (sin exponer el password). */
 @Component
 public class UsuarioDAO {
     public UsuarioDTO toDTO(Usuario usuario) {
